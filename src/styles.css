@@ -1,0 +1,203 @@
+/* CDAR 2026 · C1M6 Day 3 · clinical decision-support styling.
+   Restrained on purpose: this is a screen a clinician reads under time
+   pressure, so colour is reserved for the verdict and nothing competes
+   with it. */
+
+:root {
+  --ink:        #16202b;
+  --ink-soft:   #55636f;
+  --line:       #dde3e9;
+  --paper:      #ffffff;
+  --wash:       #f4f6f8;
+  --navy:       #1b3556;
+  --teal:       #2b7a9b;
+  --amber:      #a8791d;
+  --red:        #b53a4a;
+  --green:      #16714f;
+  --radius:     10px;
+  --shadow:     0 1px 2px rgb(22 32 43 / 0.06), 0 8px 24px rgb(22 32 43 / 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8edf2; --ink-soft: #9aa8b6; --line: #2b3743;
+    --paper: #18222d; --wash: #101820;
+    --navy: #7ea6d8; --teal: #56b3cf; --amber: #d9a441;
+    --red: #e8788a; --green: #4fbf94;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.28);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+
+/* ------------------------------------------------------------ masthead -- */
+
+.masthead {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: flex-end; justify-content: space-between;
+  padding-bottom: 18px; margin-bottom: 22px;
+  border-bottom: 2px solid var(--line);
+}
+.masthead h1 {
+  margin: 0; font-size: clamp(1.4rem, 3.2vw, 1.95rem);
+  letter-spacing: -0.02em; font-weight: 640; color: var(--navy);
+}
+.sub { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.875rem; }
+.provenance {
+  display: flex; flex-direction: column; gap: 2px;
+  text-align: right; font-size: 0.75rem; color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------- cards -- */
+
+.grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+
+.card {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 18px 20px;
+}
+.card h2 {
+  margin: 0 0 16px; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding-bottom: 9px; border-bottom: 2px solid currentColor;
+}
+.card h2.demographics { color: var(--navy); }
+.card h2.clinical     { color: var(--amber); }
+.card h2.policy       { color: var(--teal);  }
+
+/* ------------------------------------------------------------- fields --- */
+
+.field { display: block; margin-bottom: 15px; }
+.field-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 10px; margin-bottom: 5px;
+  font-size: 0.8rem; font-weight: 560; color: var(--ink-soft);
+}
+.field-head output {
+  font-variant-numeric: tabular-nums; font-weight: 680; color: var(--ink);
+}
+
+select {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: var(--paper); color: var(--ink);
+  font: inherit; font-size: 0.9rem;
+}
+select:focus-visible,
+input[type="range"]:focus-visible,
+.decide:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+input[type="range"] {
+  width: 100%; height: 22px; margin: 0;
+  accent-color: var(--teal); background: transparent; cursor: pointer;
+}
+
+.help {
+  margin: 14px 0 16px; font-size: 0.78rem;
+  line-height: 1.5; color: var(--ink-soft);
+}
+
+.decide {
+  width: 100%; padding: 11px 14px;
+  border: none; border-radius: 7px;
+  background: var(--navy); color: #fff;
+  font: inherit; font-weight: 620; font-size: 0.9rem; cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.decide:hover { filter: brightness(1.15); }
+@media (prefers-color-scheme: dark) { .decide { color: #0d1620; } }
+
+/* ---------------------------------------------------------- value boxes -- */
+
+.boxes {
+  display: grid; gap: 16px; margin: 18px 0;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.vbox {
+  background: var(--paper); border: 1px solid var(--line);
+  border-left: 5px solid var(--teal);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 15px 18px; display: flex; flex-direction: column; gap: 3px;
+}
+.vbox strong {
+  font-size: 1.85rem; font-weight: 660;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+.vbox span { font-size: 0.775rem; color: var(--ink-soft); }
+.vbox.risk   { border-left-color: var(--navy);  }
+.vbox.risk   strong { color: var(--navy);  }
+.vbox.flag   { border-left-color: var(--red);   }
+.vbox.flag   strong { color: var(--red);   }
+.vbox.clear  { border-left-color: var(--green); }
+.vbox.clear  strong { color: var(--green); }
+.vbox.policy { border-left-color: var(--teal);  }
+.vbox.policy strong { color: var(--teal);  }
+
+/* -------------------------------------------------------------- verdict -- */
+
+.verdict {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 22px 24px; border-top: 4px solid var(--line);
+}
+.verdict h2 {
+  margin: 0 0 8px; font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+  letter-spacing: -0.015em; font-weight: 640;
+}
+.verdict p { margin: 0; max-width: 68ch; line-height: 1.65; }
+.verdict.red    { border-top-color: var(--red);   }
+.verdict.red    h2 { color: var(--red);   }
+.verdict.amber  { border-top-color: var(--amber); }
+.verdict.amber  h2 { color: var(--amber); }
+.verdict.green  { border-top-color: var(--green); }
+.verdict.green  h2 { color: var(--green); }
+.idle-text { color: var(--ink-soft); font-size: 0.9rem; }
+.stale {
+  margin-top: 12px !important; padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.8rem; color: var(--amber);
+}
+
+/* ---------------------------------------------------------------- about -- */
+
+.about {
+  display: grid; gap: 26px; margin-top: 26px;
+  padding-top: 22px; border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.about h3 {
+  margin: 0 0 8px; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft);
+}
+.about p { margin: 0 0 10px; font-size: 0.85rem; line-height: 1.6; max-width: 62ch; }
+.about code {
+  font-size: 0.85em; padding: 1px 5px; border-radius: 4px;
+  background: var(--wash); border: 1px solid var(--line);
+}
+.fineprint { color: var(--ink-soft); font-size: 0.78rem !important; }
+
+.vip { list-style: none; margin: 0 0 10px; padding: 0; }
+.vip li {
+  display: grid; grid-template-columns: 1fr 42%;
+  align-items: center; gap: 12px;
+  padding: 4px 0; font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.vip .bar {
+  height: 7px; border-radius: 4px; background: var(--teal);
+  min-width: 3px; opacity: 0.75;
+}

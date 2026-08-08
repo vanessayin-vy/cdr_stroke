@@ -1,0 +1,25 @@
+{
+  "name": "stroke-risk-decision-support",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CDAR 2026 C1M6 Day 3 — the Shiny stroke-risk app, ported to TypeScript for Vercel.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run parity && tsc -b && vite build",
+    "preview": "vite preview",
+    "parity": "node --experimental-strip-types ../02_check_parity.mjs",
+    "typecheck": "tsc -b --force"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}
